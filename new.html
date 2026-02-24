@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunil Kumhar | Fullstack System Architect</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --dark-blue: #020617;
+            --card-blue: #0f172a;
+            --accent-blue: #38bdf8;
+            --glow-color: rgba(56, 189, 248, 0.15);
+            --text-main: #f8fafc;
+            --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        body {
+            background-color: var(--dark-blue);
+            color: var(--text-main);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            cursor: none;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Background & Cursor --- */
+        .bg-glow-ball {
+            position: fixed;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, var(--glow-color) 0%, transparent 70%);
+            z-index: -1; filter: blur(100px);
+            animation: floatBall 20s infinite alternate;
+        }
+        @keyframes floatBall {
+            0% { transform: translate(-10%, -10%); }
+            100% { transform: translate(70vw, 70vh); }
+        }
+        #cursor {
+            width: 15px; height: 15px; background: var(--accent-blue);
+            border-radius: 50%; position: fixed; pointer-events: none;
+            z-index: 9999; transition: transform 0.1s; mix-blend-mode: difference;
+        }
+
+        /* --- Components --- */
+        .navbar {
+            background: rgba(2, 6, 23, 0.8) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .code-window {
+            background: rgba(1, 4, 9, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 20px; padding: 25px;
+            font-family: 'Fira Code', monospace;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .bento-item, .matrix-card, .project-list-card {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .matrix-card { padding: 30px; border-radius: 15px; }
+        .matrix-card:hover { border-color: var(--accent-blue); transform: translateY(-5px); }
+
+        .tech-pill {
+            background: transparent;
+            border: 1px solid var(--accent-blue);
+            color: var(--accent-blue);
+            padding: 2px 10px; border-radius: 50px;
+            font-size: 0.75rem; margin: 3px; display: inline-block;
+        }
+
+        .timeline-box { border-left: 2px solid var(--accent-blue); padding-left: 25px; position: relative; }
+        .timeline-dot {
+            position: absolute; left: -9px; top: 0;
+            width: 16px; height: 16px; background: var(--accent-blue);
+            border-radius: 50%; box-shadow: 0 0 10px var(--accent-blue);
+        }
+
+        .project-list-card { padding: 25px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-start; }
+        .project-list-card:hover { border-color: var(--accent-blue); transform: translateX(10px); }
+
+        .impact-list { font-size: 0.85rem; color: #94a3b8; padding-left: 1.2rem; margin-top: 10px; }
+        .impact-list li { margin-bottom: 5px; }
+
+        .btn-custom {
+            background: var(--accent-blue); color: var(--dark-blue);
+            font-weight: 700; border-radius: 12px; padding: 12px 30px;
+            transition: 0.3s; border: none; text-decoration: none;
+        }
+
+        .form-control {
+            background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white; border-radius: 12px; padding: 12px;
+        }
+
+        @media (max-width: 991px) {
+            #cursor { display: none; }
+            body { cursor: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div class="bg-glow-ball"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Sunil<span class="text-info">.Dev</span></a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#profile">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#matrix">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="min-vh-100 d-flex align-items-center pt-5">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h6 class="text-info text-uppercase fw-bold mb-3" style="letter-spacing: 2px;">Fullstack System Architect</h6>
+                    <h1 class="display-2 fw-bold mb-4">I Build with <br><span id="typewriter" class="text-info"></span></h1>
+                    <p class="lead text-secondary mb-5">Merging MERN Stack power with Laravel's elegance to build scalable, production-ready digital infrastructures.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#projects" class="btn btn-custom text-dark">View My Work</a>
+                        <button class="btn btn-outline-info rounded-3 px-4">Download CV</button>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="code-window">
+                        <div class="d-flex gap-2 mb-3">
+                            <div style="width:12px; height:12px; border-radius:50%; background:#ff5f56"></div>
+                            <div style="width:12px; height:12px; border-radius:50%; background:#ffbd2e"></div>
+                            <div style="width:12px; height:12px; border-radius:50%; background:#27c93f"></div>
+                        </div>
+                        <pre class="mb-0" style="font-size: 0.85rem; color:#d1d5db;"><code><span style="color:#ff7b72">const</span> engineer <span style="color:#ff7b72">=</span> {
+  name: <span style="color:#a5d6ff">'Sunil Kumhar'</span>,
+  stack: [<span style="color:#a5d6ff">'MERN'</span>, <span style="color:#a5d6ff">'Laravel'</span>],
+  focus: <span style="color:#a5d6ff">'Scalability'</span>,
+  status: <span style="color:#a5d6ff">'Ready to Deploy 🚀'</span>
+};
+
+engineer.<span style="color:#d2a8ff">optimize</span>({
+  performance: <span style="color:#a5d6ff">'100%'</span>,
+  security: <span style="color:#a5d6ff">'Hardened'</span>
+});</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="profile" class="py-5">
+        <div class="container py-5">
+            <div class="bento-item p-4 p-md-5" data-aos="fade-up">
+                <div class="row g-5 align-items-center">
+                    <div class="col-lg-4 text-center">
+                        <img src="ss.jpg" class="rounded-circle border border-info p-2 mb-4" width="180" onerror="this.src='https://ui-avatars.com/api/?name=Sunil+Kumhar&background=0ea5e9&color=fff&size=200'">
+                        <h3 class="fw-bold">Sunil Kumhar</h3>
+                        <p class="text-info">Rajasthan, India</p>
+                        <div class="d-flex justify-content-center gap-3 fs-3">
+                            <a href="#" class="text-info"><i class='bx bxl-github'></i></a>
+                            <a href="#" class="text-info"><i class='bx bxl-linkedin-square'></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-8 border-start border-secondary ps-lg-5">
+                        <h2 class="display-6 fw-bold mb-4">Building <span class="text-info">Scalable Realities</span></h2>
+                        <p class="text-secondary mb-4 fs-5" style="line-height: 1.6;">
+                            Main ek <b>Fullstack System Architect</b> hoon jo technology ke dono kinaro—frontend finesse aur backend logic—ko merge karne mein mahir hoon. Maine MERN Stack aur Laravel ka use karke aisi applications banayi hain jo millions of users ke liye scale ho sakti hain. Mera focus hamesha <b>Clean Architecture</b> aur <b>Database Optimization</b> par rehta hai.
+                        </p>
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <h6 class="text-info text-uppercase small fw-bold">Experience Focus</h6>
+                                <p class="small text-secondary-emphasis mt-2">Inventory Systems • SaaS Portals • E-Commerce • Microservices</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="text-info text-uppercase small fw-bold">Vitals</h6>
+                                <div class="mt-2">
+                                    <small>System Architecture (98%)</small>
+                                    <div class="progress mb-2" style="height: 4px; background: #1e293b;"><div class="progress-bar bg-info" style="width: 98%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="matrix" class="container py-5">
+        <h2 class="text-center display-5 fw-bold mb-5">Technical <span class="text-info">Matrix</span></h2>
+        <div class="row g-4 text-center">
+            <div class="col-md-4" data-aos="fade-up">
+                <div class="matrix-card h-100">
+                    <i class='bx bxl-react text-info fs-1 mb-3'></i>
+                    <h4 class="fw-bold mb-3">Frontend</h4>
+                    <div class="pills-container">
+                        <span class="tech-pill">React.js</span> <span class="tech-pill">Next.js</span>
+                        <span class="tech-pill">Redux</span> <span class="tech-pill">Tailwind</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                <div class="matrix-card h-100">
+                    <i class='bx bxs-layer text-warning fs-1 mb-3'></i>
+                    <h4 class="fw-bold mb-3">Backend</h4>
+                    <div class="pills-container">
+                        <span class="tech-pill">Node.js</span> <span class="tech-pill">Laravel</span>
+                        <span class="tech-pill">Express</span> <span class="tech-pill">PHP</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="matrix-card h-100">
+                    <i class='bx bxs-data text-success fs-1 mb-3'></i>
+                    <h4 class="fw-bold mb-3">Database</h4>
+                    <div class="pills-container">
+                        <span class="tech-pill">MongoDB</span> <span class="tech-pill">MySQL</span>
+                        <span class="tech-pill">Redis</span> <span class="tech-pill">AWS RDS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="container py-5">
+        <div class="row g-5">
+            <div class="col-lg-5" data-aos="fade-right">
+                <h3 class="text-info fw-bold mb-5">Experience & Education</h3>
+                <div class="timeline-box">
+                    <div class="mb-5 position-relative">
+                        <div class="timeline-dot"></div>
+                        <h5 class="fw-bold">Senior MERN Developer</h5>
+                        <p class="small text-secondary">2024 - Present</p>
+                        <p class="text-secondary-emphasis">Architecting scalable solutions for enterprise-grade applications.</p>
+                    </div>
+                    <div class="mb-4 position-relative">
+                        <div class="timeline-dot"></div>
+                        <h5 class="fw-bold">Laravel Specialist</h5>
+                        <p class="small text-secondary">2022 - 2024</p>
+                        <p class="text-secondary-emphasis">Engineered heavy inventory management and ERP systems.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-7" data-aos="fade-left">
+                <h3 class="text-info fw-bold mb-5">Featured Impact</h3>
+                
+                <div class="project-list-card flex-column">
+                    <div class="d-flex justify-content-between w-100">
+                        <h5 class="fw-bold">Enterprise E-Commerce Engine</h5>
+                        <a href="#" class="text-info fs-4"><i class='bx bx-link-external'></i></a>
+                    </div>
+                    <ul class="impact-list">
+                        <li>Implemented <b>JWT & HTTP-only cookies</b> for military-grade auth security.</li>
+                        <li>Built with <b>Redux Toolkit</b> for seamless state management across millions of users.</li>
+                        <li>Integrated <b>Stripe Webhooks</b> for real-time order processing.</li>
+                    </ul>
+                </div>
+
+                <div class="project-list-card flex-column">
+                    <div class="d-flex justify-content-between w-100">
+                        <h5 class="fw-bold">Laravel SaaS Multi-tenant Portal</h5>
+                        <a href="#" class="text-info fs-4"><i class='bx bx-link-external'></i></a>
+                    </div>
+                    <ul class="impact-list">
+                        <li>Designed isolated <b>Multi-tenant Architecture</b> for data security.</li>
+                        <li>Optimized <b>Eloquent ORM</b> queries reducing server load by 40%.</li>
+                        <li>Automated automated subscription engines using Laravel Schedulers.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container py-5 mb-5">
+        <div class="matrix-card p-5" data-aos="zoom-in" style="background: rgba(15, 23, 42, 0.3);">
+            <div class="row g-5">
+                <div class="col-md-6">
+                    <h2 class="display-5 fw-bold">Let's build a <br><span class="text-info">Project Together</span></h2>
+                    <p class="text-secondary mt-4">Email me at: <br><b class="text-white fs-4">hello@sunil.dev</b></p>
+                    <div class="mt-4 d-flex gap-3">
+                        <a href="#" class="btn btn-outline-info">LinkedIn</a>
+                        <a href="#" class="btn btn-outline-info">GitHub</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <form>
+                        <input type="text" class="form-control mb-3 shadow-none border-secondary text-white" placeholder="Full Name">
+                        <input type="email" class="form-control mb-3 shadow-none border-secondary text-white" placeholder="Email Address">
+                        <textarea class="form-control mb-4 shadow-none border-secondary text-white" rows="4" placeholder="How can I help you?"></textarea>
+                        <button class="btn btn-info w-100 py-3 fw-bold rounded-3">Send Transmission</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-5 text-center text-secondary border-top border-secondary">
+        <p>© 2026 Sunil Kumhar | Built for Enterprise Excellence</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+        document.querySelectorAll('a, button, .matrix-card, .project-list-card').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.style.transform = 'scale(4)');
+            el.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+        });
+
+        // Typewriter Effect
+        const words = ["MERN Systems.", "Laravel Engine.", "Scalable Cloud.", "Enterprise Architecture."];
+        let i = 0, j = 0, current = "", isDeleting = false;
+        function type() {
+            current = words[i];
+            document.getElementById("typewriter").textContent = isDeleting ? current.substring(0, j--) : current.substring(0, j++);
+            if (!isDeleting && j === current.length + 1) { isDeleting = true; setTimeout(type, 1500); }
+            else if (isDeleting && j === 0) { isDeleting = false; i = (i + 1) % words.length; setTimeout(type, 500); }
+            else { setTimeout(type, isDeleting ? 50 : 100); }
+        }
+        type();
+    </script>
+</body>
+</html>
